@@ -1,0 +1,87 @@
+name: yt-dlp download
+
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: YouTube URL
+        required: true
+        type: string
+      format:
+        description: Output format
+        required: true
+        type: choice
+        options:
+          - video
+          - audio
+      quality:
+        description: Maximum video height
+        required: true
+        type: choice
+        options:
+          - "360"
+          - "480"
+          - "720"
+          - "1080"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: yt-dlp-${{ github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Install yt-dlp and FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python3 -m venv "$RUNNER_TEMP/yt-dlp-venv"
+          "$RUNNER_TEMP/yt-dlp-venv/bin/pip" install --upgrade yt-dlp
+          echo "$RUNNER_TEMP/yt-dlp-venv/bin" >> "$GITHUB_PATH"
+
+      - name: Download video
+        if: inputs.format == 'video'
+        env:
+          VIDEO_URL: ${{ inputs.url }}
+          MAX_HEIGHT: ${{ inputs.quality }}
+        run: |
+          yt-dlp \
+            --no-playlist \
+            --no-warnings \
+            --restrict-filenames \
+            --max-filesize 1G \
+            -f "bv*[height<=${MAX_HEIGHT}]+ba/b[height<=${MAX_HEIGHT}]" \
+            --merge-output-format mp4 \
+            -o "%(title).120B [%(id)s].%(ext)s" \
+            "$VIDEO_URL"
+
+      - name: Download audio
+        if: inputs.format == 'audio'
+        env:
+          VIDEO_URL: ${{ inputs.url }}
+        run: |
+          yt-dlp \
+            --no-playlist \
+            --no-warnings \
+            --restrict-filenames \
+            --max-filesize 1G \
+            -x --audio-format mp3 --audio-quality 0 \
+            -o "%(title).120B [%(id)s].%(ext)s" \
+            "$VIDEO_URL"
+
+      - name: Upload result
+        uses: actions/upload-artifact@v4
+        with:
+          name: yt-dlp-download
+          path: |
+            *.mp4
+            *.mkv
+            *.webm
+            *.mp3
+          if-no-files-found: error
+          retention-days: 1
