@@ -1,0 +1,15 @@
+name = "yt-dlp-public-gateway"
+main = "src/index.js"
+compatibility_date = "2026-01-01"
+
+[vars]
+GITHUB_OWNER = "YOUR_GITHUB_USERNAME_OR_ORG"
+GITHUB_REPO = "YOUR_REPOSITORY"
+WORKFLOW_FILE = "download.yml"
+GITHUB_REF = "main"
+SITE_ORIGIN = "https://YOUR_GITHUB_USERNAME.github.io"
+MAX_REQUESTS_PER_HOUR = "5"
+
+[[kv_namespaces]]
+binding = "RATE_LIMIT"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
