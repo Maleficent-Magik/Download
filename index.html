@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111214">
+  <meta name="description" content="Téléchargeur YouTube minimal propulsé par yt-dlp.">
+  <title>Clip — YouTube Downloader</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js"></script>
+  <script>window.onTurnstileLoad = () => { const el = document.getElementById("turnstile"); if (el && window.APP_CONFIG?.turnstileSiteKey) window.turnstile.render(el, { sitekey: window.APP_CONFIG.turnstileSiteKey, theme: "dark" }); };</script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTurnstileLoad&render=explicit" async defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Clip accueil"><span class="brand-mark">C</span><span>clip</span></a>
+      <span class="top-note">YOUTUBE DOWNLOADER</span>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow"><span class="live-dot"></span> SIMPLE · RAPIDE · EN LIGNE</div>
+      <h1>Le contenu que tu veux.<br><span>Sans détour.</span></h1>
+      <p class="intro">Colle un lien YouTube, choisis ton format et lance le traitement.</p>
+
+      <form id="download-form" class="download-card">
+        <label class="field-label" for="video-url">URL de la vidéo</label>
+        <div class="url-wrap">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l3-3A5 5 0 0 0 13 2.93l-1.72 1.71M14 11a5 5 0 0 0-7.07 0l-3 3A5 5 0 0 0 11 21.07l1.71-1.71"/></svg>
+          <input id="video-url" name="url" type="url" placeholder="https://www.youtube.com/watch?v=..." required autocomplete="url">
+          <button id="paste-button" class="paste-button" type="button">Coller</button>
+        </div>
+
+        <div class="options">
+          <div class="option-group">
+            <label class="field-label" for="format">Format</label>
+            <select id="format" name="format">
+              <option value="video">Vidéo (MP4)</option>
+              <option value="audio">Audio (MP3)</option>
+            </select>
+          </div>
+          <div class="option-group" id="quality-group">
+            <label class="field-label" for="quality">Qualité maximale</label>
+            <select id="quality" name="quality">
+              <option value="1080">1080p</option>
+              <option value="720" selected>720p</option>
+              <option value="480">480p</option>
+              <option value="360">360p</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="captcha-wrap">
+          <div id="turnstile" class="captcha-widget"></div>
+        </div>
+
+        <button id="submit-button" class="submit-button" type="submit">
+          <span>Lancer le téléchargement</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+        <p id="status" class="status" role="status" aria-live="polite">Le traitement sera exécuté sur un runner GitHub Actions.</p>
+      </form>
+
+      <div class="footnotes">
+        <span><i></i> Aucun logiciel à installer</span>
+        <span><i></i> Traitement distant</span>
+        <span><i></i> Usage responsable uniquement</span>
+      </div>
+    </section>
+
+    <footer>
+      <span>CLIP <span class="muted">/</span> POWERED BY yt-dlp</span>
+      <span>Utilise uniquement des contenus que tu es autorisé à télécharger.</span>
+    </footer>
+  </main>
+</body>
+</html>
