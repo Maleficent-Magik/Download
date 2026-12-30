@@ -8,8 +8,6 @@
   <title>Clip — YouTube Downloader</title>
   <link rel="stylesheet" href="styles.css">
   <script src="config.js"></script>
-  <script>window.onTurnstileLoad = () => { const el = document.getElementById("turnstile"); if (el && window.APP_CONFIG?.turnstileSiteKey) window.turnstile.render(el, { sitekey: window.APP_CONFIG.turnstileSiteKey, theme: "dark" }); };</script>
-  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTurnstileLoad&render=explicit" async defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -51,9 +49,6 @@
           </div>
         </div>
 
-        <div class="captcha-wrap">
-          <div id="turnstile" class="captcha-widget"></div>
-        </div>
 
         <button id="submit-button" class="submit-button" type="submit">
           <span>Lancer le téléchargement</span>
