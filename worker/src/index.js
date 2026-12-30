@@ -24,18 +24,7 @@ function isAllowedYouTubeUrl(raw) {
   }
 }
 
-async function verifyTurnstile(token, secret, ip) {
-  const body = new FormData();
-  body.append("secret", secret);
-  body.append("response", token);
-  if (ip) body.append("remoteip", ip);
-  const response = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
-    method: "POST",
-    body
-  });
-  const result = await response.json();
-  return result.success === true;
-}
+
 
 async function enforceRateLimit(request, env) {
   const ip = request.headers.get("CF-Connecting-IP") || "unknown";
@@ -80,9 +69,6 @@ export default {
     if (typeof turnstileToken !== "string" || !turnstileToken) {
       return json({ error: "Vérification anti-robot manquante." }, 400, allowedOrigin);
     }
-
-    const verified = await verifyTurnstile(turnstileToken, env.TURNSTILE_SECRET, request.headers.get("CF-Connecting-IP"));
-    if (!verified) return json({ error: "Vérification anti-robot échouée." }, 403, allowedOrigin);
 
     if (!(await enforceRateLimit(request, env))) {
       return json({ error: "Limite atteinte : réessaie dans une heure." }, 429, allowedOrigin);
